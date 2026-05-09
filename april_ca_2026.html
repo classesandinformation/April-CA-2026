@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>APRIL CA 2026 | Classes and Information</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#12234f;--navy2:#1b3070;--gold:#d4a017;--gold2:#f0c040;
+  --cream:#fff8ee;--cream2:#fff3e0;--green:#1e8a4a;--red:#c0392b;
+  --gray:#7a8099;--white:#ffffff;--shadow:0 2px 12px rgba(0,0,0,0.13);
+}
+html,body{height:100%;width:100%;overflow:hidden;background:var(--navy);font-family:'Mukta',sans-serif}
+
+/* ===== SCREENS ===== */
+.screen{display:none;position:fixed;inset:0;flex-direction:column;background:var(--navy)}
+.screen.active{display:flex}
+
+/* ===== WELCOME ===== */
+#welcome{align-items:center;justify-content:flex-start;overflow-y:auto;padding-bottom:24px}
+.welcome-hero{width:100%;background:linear-gradient(160deg,#0a1a3e 0%,#1b3070 60%,#0a1a3e 100%);padding:28px 20px 22px;text-align:center;border-bottom:3px solid var(--gold)}
+.brand-tag{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.welcome-title{font-size:28px;font-weight:800;color:var(--white);line-height:1.1;letter-spacing:1px}
+.welcome-title span{color:var(--gold2)}
+.welcome-sub{font-size:13px;color:#a0b0d0;margin-top:6px;font-weight:600}
+.star-row{margin-top:10px;font-size:18px;letter-spacing:4px}
+
+.info-cards{width:100%;padding:16px;display:flex;flex-direction:column;gap:10px}
+.info-card{background:rgba(255,255,255,0.05);border:1px solid rgba(212,160,23,0.3);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.info-card .ic-icon{font-size:22px;width:36px;text-align:center;flex-shrink:0}
+.info-card .ic-text{font-size:13px;color:#c8d4f0;line-height:1.4}
+.info-card .ic-text strong{color:var(--gold2);font-size:14px;display:block;margin-bottom:2px}
+
+.social-section{width:100%;padding:0 16px;display:flex;flex-direction:column;gap:10px}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;border:none;cursor:pointer;width:100%}
+.yt-btn{background:linear-gradient(135deg,#c41e1e,#ff4444);color:#fff}
+.wa-btn{background:linear-gradient(135deg,#075e54,#25d366);color:#fff}
+
+.start-section{width:100%;padding:16px}
+.start-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:14px;font-size:18px;font-weight:800;color:var(--navy);cursor:pointer;font-family:'Mukta',sans-serif;letter-spacing:0.5px;box-shadow:0 4px 20px rgba(212,160,23,0.4)}
+.start-btn:active{transform:scale(0.97)}
+
+/* ===== TOP BAR ===== */
+#topbar{flex-shrink:0;background:var(--navy2);border-bottom:2px solid var(--gold);display:flex;align-items:center;padding:0 10px;height:46px;gap:8px;z-index:10}
+.tb-timer{font-size:13px;font-weight:700;color:var(--gold2);font-family:'Nunito',sans-serif;min-width:48px;text-align:center;background:rgba(0,0,0,0.3);border-radius:6px;padding:3px 7px}
+.tb-title{flex:1;font-size:13px;font-weight:800;color:var(--white);text-align:center;letter-spacing:0.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-dots{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:var(--white);width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tb-submit{background:var(--gold);color:var(--navy);border:none;border-radius:8px;font-size:12px;font-weight:800;padding:6px 12px;cursor:pointer;font-family:'Mukta',sans-serif;flex-shrink:0}
+.tb-submit:active{transform:scale(0.95)}
+
+/* ===== QUESTION AREA ===== */
+#qarea{flex:1;overflow-y:auto;padding:12px 14px 6px;display:flex;flex-direction:column;gap:10px}
+.q-meta{display:flex;align-items:center;justify-content:space-between}
+.q-num-badge{background:var(--gold);color:var(--navy);font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px}
+.q-progress{font-size:11px;color:#7a9abf;font-weight:600}
+
+.q-text{font-size:15px;font-weight:700;color:var(--white);line-height:1.55;background:rgba(255,255,255,0.04);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px}
+
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt-btn{border:2px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);border-radius:12px;padding:10px 10px;cursor:pointer;text-align:left;font-family:'Mukta',sans-serif;font-size:13px;font-weight:600;color:var(--white);line-height:1.35;transition:all 0.15s;position:relative;min-height:58px;display:flex;align-items:flex-start;gap:6px}
+.opt-btn .opt-label{font-size:11px;font-weight:800;color:var(--gold);flex-shrink:0;margin-top:1px}
+.opt-btn:active{transform:scale(0.97)}
+.opt-btn.correct{border-color:var(--green)!important;background:rgba(30,138,74,0.2)!important;color:#7fffb0!important}
+.opt-btn.correct .opt-label{color:#7fffb0}
+.opt-btn.wrong{border-color:var(--red)!important;background:rgba(192,57,43,0.2)!important;color:#ffaaaa!important}
+.opt-btn.wrong .opt-label{color:#ffaaaa}
+.opt-btn.reveal-correct{border-color:var(--green)!important;background:rgba(30,138,74,0.1)!important}
+.opt-btn:disabled{cursor:default}
+
+.explanation-box{background:rgba(212,160,23,0.1);border:1px solid rgba(212,160,23,0.35);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#e8d080;font-weight:600;line-height:1.45;display:none}
+.explanation-box.show{display:block}
+.explanation-box::before{content:"💡 ";font-size:13px}
+
+/* ===== NAV ROW ===== */
+#navrow{flex-shrink:0;display:flex;gap:10px;padding:10px 14px 14px;background:var(--navy)}
+.nav-btn{flex:1;padding:13px 0;border-radius:12px;font-size:15px;font-weight:800;border:2px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:var(--white);cursor:pointer;font-family:'Mukta',sans-serif;transition:all 0.15s}
+.nav-btn:active{transform:scale(0.96)}
+#prevBtn{border-color:rgba(212,160,23,0.4);color:var(--gold2)}
+#nextBtn{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+
+/* ===== PALETTE MODAL ===== */
+#paletteOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:50;align-items:flex-end}
+#paletteOverlay.open{display:flex}
+#palettePanel{background:#162040;border-radius:20px 20px 0 0;width:100%;max-height:75vh;display:flex;flex-direction:column;padding:16px;border-top:3px solid var(--gold)}
+.palette-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.palette-title{font-size:15px;font-weight:800;color:var(--white)}
+.palette-legend{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.pl{display:flex;align-items:center;gap:5px;font-size:11px;color:#a0b0d0;font-weight:600}
+.pl-dot{width:12px;height:12px;border-radius:3px}
+.pl-dot.answered{background:var(--green)}
+.pl-dot.wrong-ans{background:var(--red)}
+.pl-dot.current{background:var(--gold)}
+.pl-dot.unanswered{background:rgba(255,255,255,0.15)}
+.palette-close{background:rgba(255,255,255,0.1);border:none;color:var(--white);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
+.palette-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;overflow-y:auto;padding-right:4px}
+.pal-num{width:100%;aspect-ratio:1;border-radius:7px;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:'Mukta',sans-serif;background:rgba(255,255,255,0.1);color:var(--white);transition:transform 0.1s}
+.pal-num:active{transform:scale(0.9)}
+.pal-num.answered{background:var(--green);color:#fff}
+.pal-num.wrong-ans{background:var(--red);color:#fff}
+.pal-num.current{background:var(--gold);color:var(--navy)}
+
+/* ===== RESULT ===== */
+#result{align-items:center;justify-content:flex-start;overflow-y:auto;padding:20px 16px}
+.result-hero{width:100%;text-align:center;padding:24px 20px;background:rgba(255,255,255,0.04);border-radius:16px;border:2px solid var(--gold);margin-bottom:16px}
+.result-emoji{font-size:52px;margin-bottom:8px}
+.result-title{font-size:22px;font-weight:800;color:var(--white);margin-bottom:4px}
+.result-score{font-size:42px;font-weight:800;color:var(--gold2);margin:8px 0}
+.result-pct{font-size:18px;color:#a0c0ff;font-weight:700}
+.result-msg{font-size:14px;color:#c0d0e0;margin-top:8px;line-height:1.5}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:16px}
+.stat-card{background:rgba(255,255,255,0.05);border-radius:12px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,0.1)}
+.stat-val{font-size:24px;font-weight:800;color:var(--gold2)}
+.stat-label{font-size:11px;color:#8090b0;font-weight:600;margin-top:2px}
+.stat-card.correct-s .stat-val{color:#5fff9f}
+.stat-card.wrong-s .stat-val{color:#ff8080}
+.stat-card.skip-s .stat-val{color:#ffc080}
+.restart-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:14px;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer;font-family:'Mukta',sans-serif;margin-bottom:10px}
+.home-btn{width:100%;padding:13px;background:transparent;border:2px solid var(--gold);border-radius:14px;font-size:15px;font-weight:700;color:var(--gold);cursor:pointer;font-family:'Mukta',sans-serif}
+.watermark{font-size:10px;color:rgba(255,255,255,0.2);text-align:center;padding:8px 0;letter-spacing:2px;text-transform:uppercase}
+
+/* ===== FIXED WATERMARK ===== */
+#fixedWm{position:fixed;bottom:6px;right:10px;font-size:9px;font-weight:600;color:rgba(255,255,255,0.12);letter-spacing:2px;text-transform:lowercase;pointer-events:none;z-index:999;font-family:'Mukta',sans-serif}
+
+/* ===== SUBMIT MODAL ===== */
+#submitModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:100;align-items:center;justify-content:center;padding:20px}
+#submitModal.open{display:flex}
+.sm-box{background:#162040;border-radius:18px;border:2px solid var(--gold);padding:24px 20px;width:100%;max-width:320px;text-align:center}
+.sm-icon{font-size:38px;margin-bottom:10px}
+.sm-title{font-size:17px;font-weight:800;color:var(--white);margin-bottom:6px}
+.sm-msg{font-size:13px;color:#a0b8d8;line-height:1.5;margin-bottom:18px}
+.sm-stats{display:flex;justify-content:space-around;margin-bottom:18px;background:rgba(255,255,255,0.05);border-radius:10px;padding:10px}
+.sm-stat{text-align:center}
+.sm-stat-val{font-size:20px;font-weight:800;color:var(--gold2)}
+.sm-stat-lbl{font-size:10px;color:#7090b0;font-weight:600}
+.sm-btns{display:flex;gap:10px}
+.sm-cancel{flex:1;padding:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;color:var(--white);font-size:14px;font-weight:700;cursor:pointer;font-family:'Mukta',sans-serif}
+.sm-confirm{flex:1;padding:12px;background:var(--gold);border:none;border-radius:10px;color:var(--navy);font-size:14px;font-weight:800;cursor:pointer;font-family:'Mukta',sans-serif}
+</style>
+</head>
+<body>
+
+<!-- ==================== WELCOME ==================== -->
+<div id="welcome" class="screen active">
+  <div class="welcome-hero">
+    <div class="brand-tag">Classes and Information</div>
+    <div class="welcome-title">APRIL CA <span>2026</span></div>
+    <div class="welcome-sub">Current Affairs Interactive Quiz</div>
+    <div class="star-row">⭐⭐⭐⭐⭐</div>
+  </div>
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="ic-icon">📋</div>
+      <div class="ic-text"><strong>180 Questions</strong>Comprehensive April 2026 Current Affairs covering National, Odisha, International, Economy, Science, Defense & Important Days.</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">🎯</div>
+      <div class="ic-text"><strong>Exam Focus</strong>Specially curated for OSSSC, OSSC CGL, OPSC & all Odisha State Competitive Exams 2026.</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">💡</div>
+      <div class="ic-text"><strong>Instant Explanation</strong>Every question comes with a one-line explanation after you answer — no time limit!</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">📱</div>
+      <div class="ic-text"><strong>One-Handed Mode</strong>Mobile-optimized interface — navigate with ease using just your thumb!</div>
+    </div>
+  </div>
+  <div class="social-section">
+    <a href="https://youtube.com/@classesandinformation?si=C_wThztb6HhfYwiP" target="_blank" class="social-btn yt-btn">
+      <span style="font-size:20px">▶</span> Visit YouTube Channel
+    </a>
+    <a href="https://whatsapp.com/channel/0029Va4PJBq5Ejy7GkkrGf0C" target="_blank" class="social-btn wa-btn">
+      <span style="font-size:20px">💬</span> Join WhatsApp Channel
+    </a>
+  </div>
+  <div class="start-section">
+    <button class="start-btn" onclick="startQuiz()">🚀 Start Quiz Now</button>
+  </div>
+  <div class="watermark">classes and information</div>
+</div>
+
+<!-- ==================== QUIZ ==================== -->
+<div id="quiz" class="screen">
+  <div id="topbar">
+    <div class="tb-timer" id="timer">00:00</div>
+    <div class="tb-title">APRIL CA 2026</div>
+    <button class="tb-dots" id="dotsBtn" onclick="openPalette()">⋮</button>
+    <button class="tb-submit" onclick="confirmSubmit()">Submit</button>
+  </div>
+  <div id="qarea">
+    <div class="q-meta">
+      <div class="q-num-badge">Q <span id="qNum">1</span> / 180</div>
+      <div class="q-progress"><span id="answeredCount">0</span> Answered</div>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="options-grid" id="optGrid"></div>
+    <div class="explanation-box" id="expBox"></div>
+  </div>
+  <div id="navrow">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next →</button>
+  </div>
+</div>
+
+<!-- ==================== PALETTE MODAL ==================== -->
+<div id="paletteOverlay" onclick="closePaletteOutside(event)">
+  <div id="palettePanel">
+    <div class="palette-header">
+      <div class="palette-title">📋 Question Palette</div>
+      <button class="palette-close" onclick="closePalette()">✕</button>
+    </div>
+    <div class="palette-legend">
+      <div class="pl"><div class="pl-dot current"></div>Current</div>
+      <div class="pl"><div class="pl-dot answered"></div>Correct</div>
+      <div class="pl"><div class="pl-dot wrong-ans"></div>Wrong</div>
+      <div class="pl"><div class="pl-dot unanswered"></div>Not Attempted</div>
+    </div>
+    <div class="palette-grid" id="paletteGrid"></div>
+  </div>
+</div>
+
+<!-- Fixed watermark -->
+<div id="fixedWm">classes and information</div>
+
+<!-- Submit confirm modal -->
+<div id="submitModal">
+  <div class="sm-box">
+    <div class="sm-icon">📋</div>
+    <div class="sm-title">Submit Quiz?</div>
+    <div class="sm-stats">
+      <div class="sm-stat"><div class="sm-stat-val" id="smAnswered">0</div><div class="sm-stat-lbl">Answered</div></div>
+      <div class="sm-stat"><div class="sm-stat-val" id="smSkipped">0</div><div class="sm-stat-lbl">Skipped</div></div>
+      <div class="sm-stat"><div class="sm-stat-val">180</div><div class="sm-stat-lbl">Total</div></div>
+    </div>
+    <div class="sm-msg" id="smMsg">Are you sure you want to submit?</div>
+    <div class="sm-btns">
+      <button class="sm-cancel" onclick="closeSubmitModal()">Cancel</button>
+      <button class="sm-confirm" onclick="closeSubmitModal();showResult()">Submit ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RESULT ==================== -->
+<div id="result" class="screen">
+  <div class="result-hero">
+    <div class="result-emoji" id="resEmoji">🎉</div>
+    <div class="result-title">Quiz Completed!</div>
+    <div class="result-score" id="resScore">0 / 180</div>
+    <div class="result-pct" id="resPct">0%</div>
+    <div class="result-msg" id="resMsg"></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card correct-s"><div class="stat-val" id="resCorrect">0</div><div class="stat-label">✅ Correct</div></div>
+    <div class="stat-card wrong-s"><div class="stat-val" id="resWrong">0</div><div class="stat-label">❌ Wrong</div></div>
+    <div class="stat-card skip-s"><div class="stat-val" id="resSkip">0</div><div class="stat-label">⏭ Skipped</div></div>
+    <div class="stat-card"><div class="stat-val" id="resTime">0:00</div><div class="stat-label">⏱ Time Taken</div></div>
+  </div>
+  <button class="restart-btn" onclick="restartQuiz()">🔄 Restart Quiz</button>
+  <button class="home-btn" onclick="goHome()">🏠 Back to Home</button>
+  <div style="height:10px"></div>
+  <a href="https://youtube.com/@classesandinformation?si=C_wThztb6HhfYwiP" target="_blank" style="display:block;text-align:center;color:var(--gold);font-size:13px;font-weight:700;text-decoration:none;margin-top:8px">▶ Subscribe: Classes and Information</a>
+  <div class="watermark" style="margin-top:12px">classes and information</div>
+</div>
+
+<script>
+const qs=[
+{q:"Consider the following statements regarding Census 2027:\n1. It is India's first-ever digital data capture with Self-Enumeration process.\n2. Odisha is among the eight States/UTs selected for the first phase.\n3. The official mascots are 'Pragati' and 'Vikas'.\nWhich is/are correct?",o:["1 and 2 only","2 and 3 only","1 and 3 only","1, 2, and 3"],a:3,e:"All three are correct — digital census rollout began in 8 regions including Odisha, with mascots Pragati and Vikas."},
+{q:"The Kankaria Coaching Depot became India's first Water Neutral railway depot using Phytoremediation. What does Phytoremediation involve?",o:["Using reverse osmosis membranes to filter industrial sludge","Using living plants to clean up soil, air, and contaminated water","Utilizing ultraviolet radiation to neutralize heavy metals","Injecting bacteria to consume solid organic waste"],a:1,e:"Phytoremediation is a plant-based approach used at the Ahmedabad depot to treat wastewater, saving 1.6 lakh liters daily."},
+{q:"The Andhra Pradesh Reorganisation (Amendment) Act 2026 officially resolved the state's capital dispute. Which city is declared the sole capital of Andhra Pradesh?",o:["Visakhapatnam","Kurnool","Amaravati","Hyderabad"],a:2,e:"The April 2026 amendment explicitly establishes Amaravati as the single, exclusive capital of Andhra Pradesh."},
+{q:"The LG of Ladakh approved creation of 5 new districts. Which of the following is NOT one of the newly created districts?",o:["Nubra","Zanskar","Drass","Gilgit"],a:3,e:"The five new districts are Nubra, Sham, Changthang, Zanskar, and Drass — Gilgit is not part of India."},
+{q:"By exercising powers under Article 345, the Meghalaya Cabinet passed an ordinance in April 2026 granting official language status to which indigenous languages?",o:["Bodo and Dogri","Khasi and Garo","Jaintia and Mizo","Manipuri and Kokborok"],a:1,e:"The ordinance repealed a 2005 Act, elevating Khasi and Garo from associate languages to full official languages alongside English."},
+{q:"The Piprahwa Relics are sacred artifacts associated with which historical figure?",o:["Lord Mahavira","Emperor Ashoka","Lord Buddha","Guru Nanak Dev"],a:2,e:"Discovered in UP in 1898, these relics are linked to Kapilavastu, where Lord Buddha spent his early life."},
+{q:"In April 2026, the Supreme Court declared the 'Right to Safe Road Travel' as part of the Right to Life. Under which Article does this fall?",o:["Article 14","Article 19","Article 21","Article 32"],a:2,e:"The SC expanded Article 21's scope and banned unauthorized dhabas on the Right of Way of National Highways."},
+{q:"The Mahanadi Water Dispute Tribunal issued an April 2026 deadline for settlement. Which two states are the primary parties?",o:["Odisha and Andhra Pradesh","Odisha and Jharkhand","Odisha and Chhattisgarh","Madhya Pradesh and Maharashtra"],a:2,e:"The tribunal warned it would proceed on merits if Odisha and Chhattisgarh failed to finalize their settlement formula."},
+{q:"Regarding NASM-SR tested off Odisha coast: Statement 1: It is India's first indigenous helicopter-launched anti-ship missile. Statement 2: It replaces the ageing Russian-origin BrahMos systems. Which is/are correct?",o:["1 only","2 only","Both 1 and 2","Neither 1 nor 2"],a:0,e:"Statement 2 is wrong — NASM-SR replaces ageing British-origin Sea Eagle missiles, not BrahMos."},
+{q:"Shekha Jheel Bird Sanctuary was recognized as India's 99th Ramsar Site. In which state is it located?",o:["Madhya Pradesh","Uttar Pradesh","Rajasthan","Haryana"],a:1,e:"Located in Aligarh district, its inclusion brings Uttar Pradesh's total number of Ramsar sites to 12."},
+{q:"Russia and China vetoed a UNSC resolution to reopen the Strait of Hormuz. The strait connects which two bodies of water?",o:["Red Sea and Gulf of Aden","Persian Gulf and Gulf of Oman","Mediterranean Sea and Red Sea","Black Sea and Sea of Marmara"],a:1,e:"The Strait of Hormuz links the Persian Gulf to the Gulf of Oman and the Arabian Sea — a vital oil chokepoint."},
+{q:"The Indian Navy commissioned INS Taragiri. Which of the following best describes this vessel?",o:["A nuclear-powered ballistic missile submarine","An aircraft carrier","An advanced guided-missile stealth frigate","An amphibious transport dock"],a:2,e:"INS Taragiri is the fourth stealth frigate under Project 17A (Nilgiri-class) for Blue Water operations."},
+{q:"South Korean President H.E. Lee Jae Myung visited India in April 2026. South Korea formally joined which India-led global initiative?",o:["Global Biofuels Alliance (GBA)","Coalition for Disaster Resilient Infrastructure (CDRI)","International Solar Alliance (ISA)","Supply Chain Resilience Initiative (SCRI)"],a:2,e:"South Korea officially joined the International Solar Alliance and the Indo-Pacific Oceans Initiative during the state visit."},
+{q:"The India-New Zealand Free Trade Agreement signed in April 2026 grants India what specific advantage?",o:["Shared military bases in the Indo-Pacific","100% duty-free access on all 8,284 tariff lines to New Zealand","Exemption from New Zealand's domestic carbon tax","Exclusive rights to New Zealand's dairy exports"],a:1,e:"The FTA grants India total duty-free access to New Zealand while opening 118 service sectors."},
+{q:"The 'Tobacco and Vapes Bill' passed in April 2026 to prevent those born on or after January 1, 2009 from legally purchasing cigarettes was enacted by which country?",o:["New Zealand","Australia","United Kingdom","Canada"],a:2,e:"The UK Parliament passed this generational phase-out law initially introduced in 2024 to ensure future generations are smoke-free."},
+{q:"GST collections hit a record high of Rs 2.43 lakh crore. What was the primary factor driving this surge?",o:["Massive increase in 5% tax slab rates under GST 2.0","Import-led revenues outpacing domestic transactions due to higher global prices","Introduction of a new 40% tax slab on electronics","A temporary halt on all tax refunds for the quarter"],a:1,e:"Import revenues surged by 25.8%, driven by higher global oil prices and rupee depreciation, inflating IGST collections."},
+{q:"Jordan formally joined the CDRI in April 2026. Where is the secretariat of CDRI located?",o:["Geneva, Switzerland","Nairobi, Kenya","New Delhi, India","Paris, France"],a:2,e:"Launched by India in 2019, the CDRI (Coalition for Disaster Resilient Infrastructure) is headquartered in New Delhi."},
+{q:"The Indian Navy recently inducted INS Aridhaman. Under which project was this vessel developed?",o:["Project 75I","Project 17A","Advanced Technology Vessel (ATV) project","Project 15B"],a:2,e:"INS Aridhaman is India's third indigenous nuclear-powered ballistic missile submarine (SSBN) developed under the ATV project."},
+{q:"Under the Social Security Code 2020 effective from April 2026, which allowance is generally EXCLUDED from 'wages' for computing gratuity and provident fund?",o:["Basic Pay","Dearness Allowance","House Rent Allowance (HRA)","Retaining Allowance"],a:2,e:"Under Section 2(88) of the Code, HRA is explicitly excluded, provided total exclusions do not exceed 50% of remuneration."},
+{q:"The RBI approved an NBFC application allowing which digital payment platform to set up a lending arm?",o:["Paytm","PhonePe","MobiKwik","BharatPe"],a:2,e:"MobiKwik Systems Limited received approval to establish its subsidiary MobiKwik Financial Services as an NBFC."},
+{q:"NITI Aayog released 'Moving Towards Effective City Government' in April 2026. Who holds the position of Vice Chairperson of NITI Aayog?",o:["Suman Bery","Ashok Lahiri","Arvind Panagariya","Rajiv Kumar"],a:1,e:"Ashok Lahiri was recently appointed as the Vice Chairperson of NITI Aayog, India's apex public policy think tank."},
+{q:"India and Kenya signed a Customs Cooperation MoU during the 10th Joint Trade Committee meeting. What is the capital of Kenya?",o:["Abuja","Dodoma","Nairobi","Kampala"],a:2,e:"The JTC meeting was held in Nairobi, resuming high-level commerce secretary talks after a seven-year gap."},
+{q:"Which country introduced legislation requiring platforms like YouTube and Instagram to implement strict age-verification for children under 15?",o:["France","Turkey","Japan","Brazil"],a:1,e:"Turkey enforced mandatory compliance rules to ensure parental controls and limit social media exposure for minors."},
+{q:"A Potsdam Institute study analyzed climate impact on 34,000 vertebrate species. What will cause the most widespread impact?",o:["Rising sea levels","Ocean acidification","Extreme heatwaves","Deforestation"],a:2,e:"The German study concluded extreme heatwaves under medium-high emission scenarios pose the greatest threat to vertebrates."},
+{q:"Which Indian public sector enterprise approved a massive Joint Venture with MRPL and OPaL for integrated petrochemical operations?",o:["Indian Oil Corporation (IOCL)","Bharat Petroleum (BPCL)","Oil and Natural Gas Corporation (ONGC)","GAIL (India) Limited"],a:2,e:"ONGC holds a 50% stake in the JV, integrating petrochemical marketing to optimize supply chains and reduce costs."},
+{q:"UNESCO designated 12 new Global Geoparks in April 2026. What is the primary purpose of a UNESCO Global Geopark?",o:["To create exclusive no-entry zones for endangered wildlife","To manage sites of international geological significance with protection, education, and sustainable development","To identify sites solely for commercial mining of rare earth elements","To restrict all human habitation within 100 km of historical monuments"],a:1,e:"Geoparks combine conservation with sustainable development; 12 new additions bring the global total to 241 sites."},
+{q:"Consider the following April 2026 Appointment pairs:\n1. Ashwini Bhide — First Woman BMC Commissioner\n2. Susan Coyle — Chief of Mossad\n3. Lt Gen Dhiraj Seth — Vice Chief of the Indian Army\nHow many pairs are correctly matched?",o:["Only one pair","Only two pairs","All three pairs","None of the pairs"],a:1,e:"Pair 2 is wrong — Susan Coyle became first female Army Chief of Australia; Roman Gofman was appointed Chief of Mossad."},
+{q:"The Indian Congress moved a privilege notice against the PM. Which Article deals with powers, privileges, and immunities of Parliament and its members?",o:["Article 74","Article 105","Article 123","Article 143"],a:1,e:"Article 105 provides MPs freedom of speech in Parliament and immunity from court proceedings for statements during debates."},
+{q:"Regarding pardoning powers discussed during the Santosh Kumar Singh case, which statement is correct?",o:["Governor's power under Article 161 is wider than President's regarding court-martial sentences","Under Section 473 of BNSS, only the President can remit sentences","The President has power to pardon death sentences, while Governor does not","Premature release decisions are made solely by the Supreme Court"],a:2,e:"Article 72 grants the President exclusive power to pardon death sentences and court-martial cases, unlike Governor's Article 161."},
+{q:"CSR spending rose 23% in FY25. Which Section of the Companies Act, 2013 mandates qualifying companies spend 2% of average net profit on CSR?",o:["Section 112","Section 135","Section 154","Section 201"],a:1,e:"Section 135 legally requires companies meeting specific net worth, turnover, or profit thresholds to fulfill CSR obligations."},
+{q:"INS Malwan, delivered in April 2026 by Cochin Shipyard Limited, is what type of vessel?",o:["Nuclear Submarine","Aircraft Carrier","Anti-Submarine Warfare Shallow Water Craft (ASW SWC)","Fast Patrol Vessel"],a:2,e:"INS Malwan is the second of eight ASW SWC vessels, named after the coastal town linked to Chhatrapati Shivaji Maharaj."},
+{q:"World Veterinary Day 2026 was observed on April 25. What was the theme for the year?",o:["Veterinarians: Essential for Animal Welfare","Promoting One Health for a Better Tomorrow","Veterinarians: Guardians of Food and Health","Global Resilience in Veterinary Medicine"],a:2,e:"The 2026 theme highlighted the critical role veterinarians play in maintaining food safety and public health systems."},
+{q:"A BMJ Global Health study in April 2026 revealed over 20 million Indian households could rise economically if they stopped spending on which commodity?",o:["Alcohol","Tobacco","Fast Food","Imported Electronics"],a:1,e:"The study highlighted the massive economic burden of tobacco, consumed by nearly a quarter of India's adult population."},
+{q:"NITI Aayog launched the 'DPI@2047' roadmap. What does DPI stand for in this governance context?",o:["Domestic Policy Index","Digital Public Infrastructure","Direct Payment Interface","Department of Public Investments"],a:1,e:"DPI (Digital Public Infrastructure) roadmap aims to scale tech like UPI and Aadhaar globally across health and agriculture."},
+{q:"During the India-New Zealand FTA signing, NZ committed $20 billion investment over 15 years in India. Which is NOT one of the targeted sectors?",o:["Infrastructure","Renewable Energy","Startups","Nuclear Weapons Manufacturing"],a:3,e:"Investments target commercial and sustainable sectors: infrastructure, renewable energy, manufacturing, and startups — not weapons."},
+{q:"The Garo and Khasi tribes, whose languages were granted official status, predominantly reside in which geographical formation?",o:["The Aravalli Range","The Western Ghats","The Shillong Plateau","The Chota Nagpur Plateau"],a:2,e:"Meghalaya is primarily situated on the Shillong Plateau, consisting of the Garo, Khasi, and Jaintia hills."},
+{q:"Which state leads in the total number of Ramsar Sites in India following the addition of the 99th site in April 2026?",o:["Tamil Nadu","Uttar Pradesh","Odisha","Kerala"],a:0,e:"While UP reached 12 sites with Shekha Jheel, Tamil Nadu continues to hold the highest number of Ramsar sites in India (16)."},
+{q:"'Pragati' and 'Vikas', the Census 2027 mascots, represent what core themes?",o:["Artificial Intelligence and Robotics","Progress and Development","Rural and Urban division","Export and Import"],a:1,e:"'Pragati' translates to Progress and 'Vikas' to Development, reflecting the digital leap in the Self-Enumeration census."},
+{q:"Which organization successfully conducted the maiden salvo launch of NASM-SR alongside the Indian Navy?",o:["ISRO","DRDO","HAL","BHEL"],a:1,e:"Developed by DRDO's Research Center Imarat in Hyderabad, the missile was tested off the Odisha coast."},
+{q:"The 2026 Income-Tax Rules extended enhanced HRA exemption (40% to 50%) to specific cities. Which is among the newly upgraded cities?",o:["Lucknow","Bhubaneswar","Pune","Jaipur"],a:2,e:"The 50% HRA tier was extended to Ahmedabad, Bengaluru, Hyderabad, and Pune for eligible taxpayers."},
+{q:"Consider the following about the Strait of Hormuz:\n1. It separates Iran from the Arabian Peninsula.\n2. Approximately 20% of world's global oil consumption passes through it.\nWhich is/are correct?",o:["1 only","2 only","Both 1 and 2","Neither 1 nor 2"],a:2,e:"The strait separates Iran from Oman/UAE, and approximately 20% of global oil passes through this critical chokepoint."},
+{q:"India's men's team achieved a 5-0 victory over Australia in the Thomas Cup group stage. The Thomas Cup is associated with which sport?",o:["Tennis","Table Tennis","Badminton","Squash"],a:2,e:"The Thomas Cup is the premier international men's team championship in badminton."},
+{q:"The 'Moving Towards Effective City Government' report was released by Ministry of Housing and Urban Affairs in collaboration with which institution?",o:["World Bank","Reserve Bank of India","NITI Aayog","Indian Institute of Public Administration"],a:2,e:"NITI Aayog created the framework specifically targeting governance structuring of million-plus cities in India."},
+{q:"Which Indian naval vessel, named after a region linked to Chhatrapati Shivaji Maharaj's maritime heritage, displaces 1,100 tons and measures 80 meters?",o:["INS Vikramaditya","INS Malwan","INS Arihant","INS Taragiri"],a:1,e:"INS Malwan is an Anti-Submarine Warfare Shallow Water Craft tailored for coastal defense operations."},
+{q:"The Zanskar and Drass ranges, which share names with newly created districts in Ladakh, are geographically part of which larger mountain system?",o:["The Trans-Himalayas","The Purvanchal Range","The Satpura Range","The Vindhya Range"],a:0,e:"Both Zanskar and Drass are rugged, high-altitude terrains located within the Trans-Himalayan region of Ladakh."},
+{q:"The Industrial Cooperation Committee between India and South Korea targets bilateral trade increase to what financial milestone by 2030?",o:["$10 billion","$27 billion","$50 billion","$100 billion"],a:2,e:"Current bilateral trade sits at $27 billion; new MoUs aim to nearly double it to $50 billion by 2030."},
+{q:"India's passenger vehicle retail sales for April 2026 showed rural demand outpacing urban 3x. Which alternative fuel accounted for 22.62% of retail sales?",o:["Hydrogen Fuel Cells","Ethanol-blended petrol (E20)","Compressed Natural Gas (CNG)","Electric Vehicles (EV)"],a:2,e:"CNG represented a massive shift in green energy adoption in the auto sector, while EVs climbed to 5.77%."},
+{q:"The 'Blue Water' operations capability mentioned during INS Taragiri's commissioning refers to a navy's ability to:",o:["Operate exclusively in inland lakes and rivers","Conduct maritime operations across the deep oceans globally, far from home ports","Purify seawater into drinking water on ships","Perform rescue operations within 12 nautical mile territorial sea limit"],a:1,e:"A true blue-water navy can project power and operate globally across open oceans — enhanced by Project 17A stealth frigates."},
+{q:"Under the GST 2.0 framework driving April 2026 record collections, how many standard tax slabs exist for general goods?",o:["Four (5%, 12%, 18%, 28%)","Three (5%, 12%, 18%)","Two (5% and 18%)","A single flat rate of 15%"],a:2,e:"GST 2.0 merged hundreds of item classifications into just two primary working slabs (5% and 18%) for the vast majority of goods."},
+{q:"The Shekha Jheel Bird Sanctuary is in Aligarh. Aligarh is historically famous for manufacturing which specific product?",o:["Silk Sarees","Brass Locks and Hardware","Leather Footwear","Sports Goods"],a:1,e:"Aligarh in Uttar Pradesh is globally renowned for its traditional brass lock industry — a classic static GK fact."},
+{q:"According to the SIPRI report released in April 2026 on global military expenditure, what is India's global rank in military spending?",o:["Second","Third","Fourth","Fifth"],a:2,e:"India consistently ranks fourth globally in military spending, behind the United States, China, and Russia."},
+{q:"The World Bank's April 2026 'South Asia Development Update' projected India's growth. Which sector was highlighted as the primary driver?",o:["Agricultural exports","Domestic infrastructure spending and services","Foreign Direct Investment in manufacturing","Mining and quarrying"],a:1,e:"The report emphasized massive government capex on infrastructure and a robust services sector are shielding India from global slowdowns."},
+{q:"Odisha's flagship 'Subhadra Yojana' was in the news in April 2026. What is the core objective of this scheme?",o:["Providing free laptops to meritorious girl students","Offering a Rs 50,000 cash voucher for women's economic empowerment","Subsidizing agricultural equipment for female farmers","Providing free healthcare for pregnant women"],a:1,e:"Subhadra Yojana is a major state initiative providing a direct cash voucher to eligible women in Odisha for financial independence."},
+{q:"National Panchayati Raj Day is observed on April 24. The Panchayati Raj system was granted constitutional status through which Amendment Act?",o:["42nd Amendment Act","44th Amendment Act","73rd Amendment Act","74th Amendment Act"],a:2,e:"The 73rd Constitutional Amendment Act of 1992 institutionalized the three-tier Panchayati Raj system in India."},
+{q:"ISRO conducted the next phase of Pushpak Reusable Launch Vehicle (RLV) landing experiment. Where is the Aeronautical Test Range located?",o:["Sriharikota, Andhra Pradesh","Thiruvananthapuram, Kerala","Chitradurga, Karnataka","Mahendragiri, Tamil Nadu"],a:2,e:"The complex autonomous landing experiments for Pushpak RLV are conducted at DRDO's Aeronautical Test Range in Chitradurga."},
+{q:"The RBI's Monetary Policy Committee held its first bi-monthly meeting of FY27. What is the primary mandate of the MPC?",o:["To regulate the stock market","To maintain price stability while keeping in mind the objective of growth","To manage India's foreign exchange reserves","To print and distribute currency notes"],a:1,e:"The MPC is legally mandated under the RBI Act to target CPI inflation at 4% (with ±2% tolerance band)."},
+{q:"A massive forest fire management protocol was initiated for the Similipal Biosphere Reserve in April 2026. In which district of Odisha is Similipal located?",o:["Mayurbhanj","Keonjhar","Sundargarh","Koraput"],a:0,e:"Similipal, a critical tiger reserve known for melanistic tigers, is entirely situated in Mayurbhanj district of Odisha."},
+{q:"The joint military exercise 'DUSTLIK' took place in April 2026. This biennial exercise is conducted between the Indian Army and which country?",o:["Kazakhstan","Uzbekistan","Mongolia","Kyrgyzstan"],a:1,e:"Exercise DUSTLIK focuses on counter-terrorism operations in semi-urban and mountainous terrain between India and Uzbekistan."},
+{q:"The Strategic Petroleum Reserves (SPR) Phase II includes a massive commercial-cum-strategic reserve in which location in Odisha?",o:["Paradip","Dhamra","Chandikhol","Gopalpur"],a:2,e:"Chandikhol in Odisha, along with Padur in Karnataka, was selected for underground rock caverns to store emergency crude oil."},
+{q:"Which Indian state became the first to successfully implement the 'LAccMI' scheme, expanding rural connectivity through affordable public transit?",o:["Kerala","Tamil Nadu","Odisha","Telangana"],a:2,e:"Location Accessible Multi-modal Initiative (LAccMI) connects Gram Panchayats to block and district headquarters across Odisha."},
+{q:"World Earth Day 2026 was celebrated on April 22. What year has India committed to achieving 'Net Zero' carbon emissions?",o:["2030","2050","2070","2100"],a:2,e:"India formally committed to the 'Net Zero' target by 2070 at the COP26 summit, a cornerstone of its environmental policies."},
+{q:"DRDO successfully flight-tested Agni-Prime from Dr APJ Abdul Kalam Island off Odisha coast. What is the strike range of Agni-Prime?",o:["500–1000 km","1000–2000 km","3000–4000 km","Over 5000 km"],a:1,e:"Agni-Prime is a two-stage, canisterised solid-propellant missile with a range of 1000 to 2000 km, replacing older Agni-I and II systems."},
+{q:"Cuttack's famous 'Rupa Tarakasi' recently gained prominence after receiving a GI tag. What type of craft is Rupa Tarakasi?",o:["Handloom weaving","Terracotta pottery","Silver Filigree work","Stone carving"],a:2,e:"The GI tag protects the centuries-old intricate silver filigree art unique to artisans in Cuttack, Odisha."},
+{q:"April 14 marked the birth anniversary of Dr. B.R. Ambedkar. Which constitutional provision did he describe as the 'heart and soul of the Constitution'?",o:["Article 14 (Right to Equality)","Article 19 (Freedom of Speech)","Article 21 (Right to Life)","Article 32 (Right to Constitutional Remedies)"],a:3,e:"Article 32 allows citizens to approach the Supreme Court directly for the enforcement of their Fundamental Rights."},
+{q:"The Supreme Court issued directives in April 2026 regarding EVM-VVPAT tallying. What does VVPAT stand for?",o:["Voter Verification Process and Tracking","Voter Verifiable Paper Audit Trail","Visual Verification Panel and Trail","Voting Validity Paper Audit Trail"],a:1,e:"VVPAT is an independent printer system attached to EVMs that allows voters to verify their vote was cast correctly."},
+{q:"The Global Unicorn Index 2026 was released in April. A 'Unicorn' in economic terms refers to what?",o:["A startup that has failed within its first year","A privately held startup company valued at over $1 billion","A government-owned enterprise turning a massive profit","A publicly traded company with zero debt"],a:1,e:"India consistently ranks 3rd globally in unicorns — high-growth startups valued at over 1 billion USD."},
+{q:"World Health Day was observed on April 7, 2026. Which UN agency was founded on this exact date in 1948?",o:["UNICEF","World Health Organization (WHO)","Red Cross","Doctors Without Borders"],a:1,e:"April 7 marks the anniversary of the founding of WHO; World Health Day draws attention to specific global health issues."},
+{q:"The Inner Line Permit (ILP) system is currently applicable in which group of states?",o:["Assam, Meghalaya, Tripura, Mizoram","Arunachal Pradesh, Nagaland, Mizoram, Manipur","Sikkim, West Bengal, Assam, Meghalaya","Jammu & Kashmir, Ladakh, Himachal Pradesh, Uttarakhand"],a:1,e:"ILP is an official travel document required by Indian citizens to enter these protected Northeastern states."},
+{q:"Which Indian port became the first to handle 160 Million Metric Tonnes (MMT) of cargo in a single financial year, as reported in April 2026?",o:["Jawaharlal Nehru Port Trust (JNPT)","Mundra Port","Paradip Port","Chennai Port"],a:2,e:"Paradip Port in Odisha emerged as India's largest major port by volume, surpassing Deendayal Port (Kandla)."},
+{q:"India celebrated the Jallianwala Bagh massacre anniversary on April 13. The massacre occurred during the festival of Baisakhi in which year?",o:["1917","1919","1921","1922"],a:1,e:"The tragic event took place on April 13, 1919, when General Dyer ordered troops to fire on an unarmed crowd in Amritsar."},
+{q:"Which country holds the G20 Presidency for the year 2026?",o:["India","Brazil","South Africa","United States"],a:3,e:"Following India (2023), Brazil (2024), and South Africa (2025), the United States assumed the G20 presidency for 2026."},
+{q:"India's e-Rupee (CBDC) achieved a new milestone in April 2026. What is the fundamental difference between CBDC and cryptocurrency like Bitcoin?",o:["CBDC is entirely physical, while Bitcoin is digital","CBDC is issued and regulated by a central sovereign authority, whereas Bitcoin is decentralized","CBDC can only be used by banks, not retail customers","CBDC is immune to inflation, while Bitcoin is not"],a:1,e:"Unlike decentralized cryptocurrencies, the e-Rupee is the official sovereign-backed digital form of fiat currency issued by the RBI."},
+{q:"A new geological study highlighted rapid glacier melting. Which river in Odisha is highly vulnerable to climate-induced rainfall variations?",o:["Godavari","Mahanadi","Narmada","Krishna"],a:1,e:"The Mahanadi, Odisha's largest river, relies heavily on monsoon patterns, making it susceptible to extreme floods and droughts."},
+{q:"India's IndiaAI mission finalized its computational infrastructure roadmap in April 2026. The mission aims to build capacity primarily using which hardware?",o:["Central Processing Units (CPUs)","Graphics Processing Units (GPUs)","Quantum Qubits","Optical Drives"],a:1,e:"The IndiaAI mission focuses on procuring and subsidizing over 10,000 GPUs to support domestic AI startups and researchers."},
+{q:"The WHO published a major report on the successful rollout of the R21/Matrix-M vaccine. This vaccine is highly effective against which disease?",o:["Dengue","Malaria","Chikungunya","Yellow Fever"],a:1,e:"Developed by Oxford University and Serum Institute of India, the R21 vaccine is a breakthrough in preventing Malaria in children."},
+{q:"With the 16th Finance Commission conducting state consultations in April 2026, who is serving as its Chairman?",o:["N.K. Singh","Arvind Panagariya","Raghuram Rajan","Urjit Patel"],a:1,e:"Dr. Arvind Panagariya, former NITI Aayog Vice Chairman, leads the 16th Finance Commission."},
+{q:"The Supreme Court reaffirmed protection of the Great Indian Bustard from overhead power lines. In which habitat is this critically endangered bird found?",o:["Alpine forests of the Himalayas","Tropical rainforests of the Western Ghats","Arid and semi-arid grasslands of Rajasthan and Gujarat","Mangrove swamps of the Sundarbans"],a:2,e:"The Great Indian Bustard is endemic to dry grassland ecosystems, primarily in the Thar Desert region of Rajasthan and Gujarat."},
+{q:"Under Odisha's KALIA scheme, what is the primary nature of assistance provided to farmers?",o:["100% subsidy on heavy tractor purchases","Direct Benefit Transfer (DBT) for crop cultivation and livelihood support","Free electricity for irrigation pumps","Guaranteed government procurement of all commercial crops"],a:1,e:"KALIA (Krushak Assistance for Livelihood and Income Augmentation) provides direct cash transfers to small/marginal farmers."},
+{q:"ISRO's NISAR satellite is a joint mission developed in collaboration with which space agency?",o:["ESA (Europe)","JAXA (Japan)","Roscosmos (Russia)","NASA (USA)"],a:3,e:"NASA-ISRO Synthetic Aperture Radar (NISAR) is a dual-frequency radar satellite designed to map Earth's surface changes with unprecedented precision."},
+{q:"The RBI reported a historic peak in India's Foreign Exchange Reserves. Which of the following is NOT a component of India's forex reserves?",o:["Foreign Currency Assets (FCA)","Gold Reserves","Special Drawing Rights (SDRs)","Corporate Masala Bonds"],a:3,e:"India's forex reserves consist of Foreign Currency Assets, Gold, SDRs, and Reserve Tranche Position in IMF — not corporate bonds."},
+{q:"The Indian Navy's Project 75I (India) aims to procure what type of vessels?",o:["Six nuclear-powered aircraft carriers","Six conventional stealth submarines with Air-Independent Propulsion (AIP)","Twelve anti-submarine warfare corvettes","A network of coastal radar stations"],a:1,e:"Project 75I focuses on building indigenous diesel-electric submarines equipped with AIP technology for longer underwater endurance."},
+{q:"The mass nesting (Arribada) of Olive Ridley turtles concluded on the Odisha coast. Which is the world's largest known rookery for these turtles?",o:["Rushikulya River mouth","Devi River mouth","Gahirmatha Marine Sanctuary","Chilika Lake"],a:2,e:"Located in Kendrapara district of Odisha, Gahirmatha is globally recognized as the largest mass nesting site for Olive Ridley turtles."},
+{q:"A GI tag was spotlighted for 'Khandua' sarees — traditional handloom sarees often offered to Lord Jagannath. From which state do they originate?",o:["West Bengal","Assam","Odisha","Madhya Pradesh"],a:2,e:"Khandua is a traditional bandha (ikat) weave produced in Nuapatna, Odisha, known for its connection to Jagannath temple rituals."},
+{q:"The Anti-Defection Law was heavily debated in April 2026. Which Schedule of the Indian Constitution contains provisions of this law?",o:["7th Schedule","8th Schedule","9th Schedule","10th Schedule"],a:3,e:"Inserted by the 52nd Amendment Act in 1985, the 10th Schedule lays down the process for disqualification on grounds of defection."},
+{q:"The ITER project achieved a new plasma milestone. What is the fundamental scientific goal of ITER?",o:["To safely dispose of legacy nuclear fission waste","To prove the feasibility of nuclear fusion as a large-scale, carbon-free energy source","To develop miniaturized nuclear reactors for deep space exploration","To weaponize thermonuclear reactions for global defense"],a:1,e:"Located in France, ITER is a global mega-project aiming to replicate the fusion processes of the Sun to generate clean energy."},
+{q:"Meteorologists declared the transition from El Niño to La Niña in April 2026. How does a strong La Niña typically affect the Indian subcontinent?",o:["It causes severe droughts across Central India","It generally leads to an above-normal Southwest Monsoon","It permanently shifts the monsoon winds toward the Middle East","It drastically increases the frequency of winter heatwaves"],a:1,e:"While El Niño suppresses rainfall, La Niña typically creates favorable atmospheric conditions that enhance the Indian summer monsoon."},
+{q:"Which of the following countries was NOT part of the historic January 2024 expansion of BRICS?",o:["Egypt","Ethiopia","United Arab Emirates","Argentina"],a:3,e:"Argentina was invited but officially withdrew its planned entry into BRICS under new political leadership, while Egypt, Ethiopia, Iran, and UAE joined."},
+{q:"To preserve Konark Sun Temple, the ASI initiated new sand-clearance phases. Who built this UNESCO World Heritage Site?",o:["King Kharavela","King Narasimhadeva I","Emperor Ashoka","King Anantavarman Chodaganga"],a:1,e:"The Black Pagoda was constructed by King Narasimhadeva I of the Eastern Ganga Dynasty in the 13th century."},
+{q:"In its April 2026 policy review, the RBI decided to keep the Repo Rate unchanged. What is the precise definition of the Repo Rate?",o:["The rate at which the RBI borrows money from commercial banks","The interest rate commercial banks charge their most prime corporate customers","The rate at which the RBI lends short-term money to commercial banks against government securities","The penalty rate charged for failing to maintain the Cash Reserve Ratio"],a:2,e:"The Repo rate is the RBI's primary tool to inject liquidity into the banking system and control short-term inflation."},
+{q:"The EU's CBAM policy began affecting Indian steel and aluminum exports heavily. What does CBAM stand for?",o:["Central Bank Asset Management","Carbon Border Adjustment Mechanism","Cross-Border Agricultural Market","Comprehensive Bilateral Agreement Model"],a:1,e:"CBAM is an EU environmental policy that places a carbon tax on energy-intensive imports to prevent 'carbon leakage'."},
+{q:"India's air defense was bolstered by deployment of S-400 Triumf squadrons. Which country supplied the S-400 system to India?",o:["United States","Israel","France","Russia"],a:3,e:"The S-400 is an advanced mobile surface-to-air missile system procured from Russia, capable of engaging aircraft, UAVs, and missiles."},
+{q:"The Nobel Prize-winning mRNA technology is being used for new personalized cancer vaccines. What does the 'm' in mRNA stand for?",o:["Micro","Messenger","Mitochondrial","Mutated"],a:1,e:"Messenger RNA carries genetic instructions from DNA to the cell's ribosomes to produce specific proteins, revolutionizing vaccine development."},
+{q:"Tensions in the South China Sea flared regarding maritime boundaries. Which international treaty establishes the 200-nautical-mile Exclusive Economic Zone (EEZ)?",o:["The Geneva Conventions","UNCLOS","The Paris Agreement","SEATO"],a:1,e:"The United Nations Convention on the Law of the Sea (UNCLOS) is the comprehensive legal framework governing all oceanic activities."},
+{q:"The Union Ministry of Mines auctioned new Critical Mineral blocks. Why is Lithium considered a 'critical mineral'?",o:["It is the heaviest naturally occurring element used in nuclear reactors","It is highly essential for manufacturing rechargeable batteries for EVs and electronics","It is a rare isotope used exclusively in medical imaging","It is a fundamental component in manufacturing traditional structural steel"],a:1,e:"Lithium is the cornerstone of the modern green energy transition, driving the global shift toward Electric Vehicles and energy storage."},
+{q:"Agricultural unions demanded a legal guarantee for MSP based on the Swaminathan Commission's C2+50% formula. What does 'C2' represent?",o:["Only out-of-pocket expenses incurred on seeds and fertilizers","The value of unpaid family labor","Comprehensive cost including imputed rent on owned land and interest on capital, plus out-of-pocket costs","Cost of transporting harvest from farm to market"],a:2,e:"C2 is the most comprehensive definition of agricultural production cost, factoring in family labor, owned land rent, and fixed capital interest."},
+{q:"April 6, 2026 marked the anniversary of the Dandi March conclusion. In which year did Mahatma Gandhi undertake this march to break the salt law?",o:["1920","1930","1942","1947"],a:1,e:"The 24-day Dandi March began on March 12, 1930, and concluded on April 6, sparking the nationwide Civil Disobedience Movement."},
+{q:"The PESA Act implementation was expanded in Odisha's tribal districts in April 2026. What is the primary objective of the PESA Act of 1996?",o:["To establish Special Economic Zones in backward areas","To extend the provisions of Part IX (Panchayats) to Scheduled Areas, empowering traditional Gram Sabhas","To provide free primary education in indigenous tribal languages","To outlaw all forms of shifting cultivation"],a:1,e:"PESA Act empowers local tribal communities to self-govern their natural resources and cultural traditions in Scheduled Areas."},
+{q:"India's Gaganyaan mission astronauts completed advanced orbital module training. What is the primary objective of Gaganyaan?",o:["To land a rover on the lunar south pole","To send a robotic probe to the atmosphere of Venus","To demonstrate human spaceflight capability by launching a crew into Low Earth Orbit (LEO) and returning safely","To build a permanent Indian space station by 2026"],a:2,e:"Gaganyaan is ISRO's flagship human spaceflight program aiming to send a crew of three to a 400 km orbit for a 3-day mission."},
+{q:"The 'Golden Quadrilateral' highway network underwent massive AI-based traffic management upgrades. Which four cities does this network connect?",o:["Delhi, Mumbai, Chennai, Kolkata","Delhi, Hyderabad, Bengaluru, Chennai","Mumbai, Pune, Bengaluru, Chennai","Kolkata, Patna, Lucknow, Delhi"],a:0,e:"Launched in 2001, the Golden Quadrilateral connects major industrial, agricultural, and cultural hubs: Delhi, Mumbai, Chennai, and Kolkata."},
+{q:"The GI Registry documented several new indigenous products. What is the maximum validity period of a Geographical Indication (GI) tag before it requires renewal?",o:["5 years","10 years","20 years","Lifetime validity without renewal"],a:1,e:"A GI tag is registered for an initial period of 10 years, after which it must be continuously renewed to maintain IP protection."},
+{q:"Odisha celebrated its foundation day, Utkal Divas, on April 1. In which year was the separate state of Odisha officially formed?",o:["1912","1936","1947","1950"],a:1,e:"Odisha became the first state in India to be formed on a linguistic basis on April 1, 1936, carved from the Bengal and Madras presidencies."},
+{q:"The famous Rukuna Rath Yatra, which traditionally takes place in April on Ashokastami, is associated with which major deity and temple?",o:["Lord Jagannath, Puri","Lord Lingaraj, Bhubaneswar","Maa Samaleswari, Sambalpur","Lord Baladevjew, Kendrapara"],a:1,e:"The Rukuna Rath Yatra is the annual chariot festival of Lord Lingaraj in Bhubaneswar, uniquely known as the chariot that does not turn back."},
+{q:"National Civil Services Day is observed on April 21. This date commemorates a historic speech addressing probationers as the 'steel frame of India' by which leader?",o:["Jawaharlal Nehru","Dr. B.R. Ambedkar","Sardar Vallabhbhai Patel","Lal Bahadur Shastri"],a:2,e:"Sardar Patel addressed the first batch of administrative service officers on April 21, 1947, coining the famous 'steel frame' phrase."},
+{q:"The Lata Deenanath Mangeshkar Award is given in April to individuals who made path-breaking contributions to the nation. Who was the first-ever recipient?",o:["Asha Bhosle","Amitabh Bachchan","Narendra Modi","A.R. Rahman"],a:2,e:"Prime Minister Narendra Modi was the inaugural recipient of this prestigious award instituted in memory of the legendary singer."},
+{q:"National Maritime Day is observed on April 5 to commemorate the maiden voyage of SS Loyalty. In which year did this voyage take place?",o:["1919","1930","1947","1950"],a:0,e:"The Scindia Steam Navigation Company's SS Loyalty sailed from Mumbai to London on April 5, 1919 — a milestone in India's maritime history."},
+{q:"World Intellectual Property Day is celebrated on April 26. Which UN agency is primarily responsible for the promotion and protection of intellectual property globally?",o:["UNESCO","WIPO","WTO","UNIDO"],a:1,e:"The World Intellectual Property Organization (WIPO), headquartered in Geneva, leads the global IP system."},
+{q:"Coastal security exercise 'Sagar Kavach' was conducted in April. This two-day exercise primarily covered coastlines of which two states?",o:["Gujarat and Maharashtra","Kerala and Karnataka","Odisha and West Bengal","Tamil Nadu and Andhra Pradesh"],a:2,e:"Sagar Kavach is a regular half-yearly exercise evaluating threat response and coastal security mechanisms along the eastern seaboard."},
+{q:"World Hemophilia Day was observed on April 17. Hemophilia primarily affects which physiological process?",o:["Oxygen transport in red blood cells","The blood clotting mechanism","Insulin production in the pancreas","Electrical conductivity in the heart"],a:1,e:"Hemophilia is a rare genetic bleeding disorder where blood does not clot properly due to lack of blood-clotting proteins (factors)."},
+{q:"The UNFPA released its 'State of World Population' report in April. What is India's current position regarding global population?",o:["Second most populous, closely behind China","The most populous country in the world","Third most populous, behind China and the USA","The country with the highest median age"],a:1,e:"India officially surpassed China to become the world's most populous country, a key demographic shift highlighted in UNFPA reporting."},
+{q:"World Heritage Day is celebrated on April 18. Which of the following is the ONLY UNESCO World Heritage Site located in Odisha?",o:["Lingaraj Temple","Chilika Lake","Konark Sun Temple","Udayagiri and Khandagiri Caves"],a:2,e:"The 13th-century Konark Sun Temple is currently Odisha's sole recognized UNESCO World Heritage Site."},
+{q:"Rongali Bihu (Bohag Bihu), celebrated in mid-April, marks the traditional new year and harvest season in which Indian state?",o:["Punjab","Assam","West Bengal","Kerala"],a:1,e:"Rongali Bihu is the most important festival in Assam, celebrating the onset of the Assamese New Year and the coming of spring."},
+{q:"The Saraswati Samman is awarded for outstanding prose or poetry in any of the Indian languages listed in which Schedule of the Constitution?",o:["5th Schedule","7th Schedule","8th Schedule","9th Schedule"],a:2,e:"Instituted by the KK Birla Foundation, the award is given for literary works in any of the 22 languages listed in the 8th Schedule."},
+{q:"World Liver Day is observed on April 19. Which vital substance, essential for digestion and absorption of fats, is produced by the human liver?",o:["Insulin","Pepsin","Bile","Hydrochloric Acid"],a:2,e:"The liver continuously produces bile, stored in the gallbladder and released into the small intestine to emulsify dietary fats."},
+{q:"The Indian Army celebrated Siachen Day on April 13. This day commemorates the launch of which military operation in 1984 to secure the Siachen Glacier?",o:["Operation Vijay","Operation Meghdoot","Operation Polo","Operation Cactus"],a:1,e:"Operation Meghdoot was the code name for the daring Indian Armed Forces operation to capture the strategic Siachen Glacier."},
+{q:"April marks the beginning of the new Financial Year in India. Which constitutional article mandates the President to cause the 'Annual Financial Statement' to be laid before Parliament?",o:["Article 108","Article 110","Article 112","Article 280"],a:2,e:"Article 112 deals with the presentation of the Annual Financial Statement, outlining the government's estimated receipts and expenditure."},
+{q:"The proposed Shree Jagannath International Airport received Stage-I forest clearance in April 2026. In which district of Odisha is this airport planned?",o:["Khordha","Puri","Ganjam","Cuttack"],a:1,e:"The airport is planned at Sipasurubali village in Brahmagiri tehsil of Puri district, near Chilika Lake."},
+{q:"The Constitution (131st Amendment) Bill was introduced in April 2026. What is the primary objective of this historic bill?",o:["To introduce a Uniform Civil Code across India","To increase the maximum strength of the Lok Sabha from 550 to 850 members","To mandate simultaneous elections for the Lok Sabha and State Assemblies","To change the official name of the country in UN documents"],a:1,e:"Marking the end of the 2026 freeze on seat allocation, the bill seeks to amend Article 81 to expand Lok Sabha representation."},
+{q:"Athlete Sawan Barwal broke India's 48-year-old national record by clocking 2 hours, 11 minutes, 58 seconds at Rotterdam. In which sporting event?",o:["20km Race Walk","100m Sprint","Full Marathon","Triathlon"],a:2,e:"Sawan Barwal broke the longest-standing Indian athletics record, previously set by Shivnath Singh in 1978."},
+{q:"The sacred Piprahwa Relics were secured from a Hong Kong auction and repatriated to India. They are associated with which historical figure?",o:["Lord Mahavira","Emperor Ashoka","Lord Buddha","Chandragupta Maurya"],a:2,e:"These ancient bone relics, classified as 'AA' antiquities, are linked to Kapilavastu, where Lord Buddha spent his early life."},
+{q:"Gopi Thotakura was announced as the first Indian space tourist to fly beyond the Kármán line. He was selected to fly as part of which commercial space mission?",o:["SpaceX Crew-9","Blue Origin NS-25","Virgin Galactic Unity 26","Axiom Mission 5"],a:1,e:"Thotakura was chosen for the six-person crew of Blue Origin's NS-25 mission, marking a milestone for Indian participation in space tourism."},
+{q:"Which company made history in April 2026 by becoming the first Indian FMCG brand to cross a turnover of Rs 1 trillion (Rs 1 lakh crore)?",o:["ITC Limited","Hindustan Unilever","Amul","Parle Products"],a:2,e:"Driven by the Gujarat Cooperative Milk Marketing Federation, Amul achieved this massive financial milestone showcasing India's dairy cooperative model."},
+{q:"The Union Ministry of Housing and Urban Affairs announced the rollout of the Rs 1 lakh crore Urban Challenge Fund (UCF). What is the primary focus?",o:["Distributing free housing to BPL families in rural areas","Transforming urban infrastructure through market-led financing and transit-oriented development","Providing unemployment allowance to urban youth","Funding construction of new parliament buildings in all states"],a:1,e:"The UCF provides massive financial backing for sustainable city projects like greenfield townships, transit systems, and water management."},
+{q:"Scientists documented two new insect species — Diaphanes meghalayanus and Diaphanes mawlynnong — in the East Khasi Hills. These belong to which category?",o:["Butterflies","Honeybees","Fireflies","Dragonflies"],a:2,e:"This discovery marks the very first formal documentation of these bioluminescent firefly species from Meghalaya."},
+{q:"Crucial reforms were introduced to Special Economic Zone (SEZ) rules. What is the new minimum land requirement for setting up sector-specific SEZs?",o:["100 hectares","50 hectares","25 hectares","10 hectares"],a:3,e:"The minimum land requirement was drastically reduced from 50 hectares to 10 hectares to spur industrial growth and ease of doing business."},
+{q:"The 2026 freeze on Lok Sabha seat expansion prompted the 131st Amendment Bill. This freeze was originally enacted by which Constitutional Amendment Act?",o:["42nd Amendment Act","84th Amendment Act","91st Amendment Act","97th Amendment Act"],a:1,e:"The 84th Amendment Act (2001) froze Lok Sabha seats until 2026 to ensure states implementing family planning weren't penalized."},
+{q:"Maha Vishuba Sankranti is celebrated in mid-April and marks the traditional New Year in Odisha. By what popular name is this festival known?",o:["Raja Parba","Nuakhai","Pana Sankranti","Bali Jatra"],a:2,e:"Pana Sankranti is the Odia New Year, named after 'Pana' — a traditional sweet and cooling drink prepared and shared on this day."},
+{q:"World Malaria Day is observed globally on April 25. Which specific mosquito is the primary vector responsible for transmitting malaria?",o:["Aedes aegypti","Culex quinquefasciatus","Female Anopheles","Male Anopheles"],a:2,e:"Malaria is caused by Plasmodium parasites, which are transmitted exclusively through the bites of infected female Anopheles mosquitoes."},
+{q:"In April, the DRDO successfully flight-tested the SMART system off the coast of Odisha. What does 'SMART' stand for?",o:["Supersonic Missile Assisted Release of Torpedo","Submarine Mounted Advanced Radar Technology","Stealth Multi-role Aerial Reconnaissance Tracker","Shipborne Missile and Rocket Technology"],a:0,e:"SMART is a next-generation, missile-based standoff torpedo delivery system designed to enhance the Indian Navy's anti-submarine warfare capability."},
+{q:"April 12 is observed as the International Day of Human Space Flight. It commemorates the first human spaceflight in 1961 by which astronaut?",o:["Neil Armstrong","Yuri Gagarin","Alan Shepard","Valentina Tereshkova"],a:1,e:"Soviet cosmonaut Yuri Gagarin made history on April 12, 1961, when his Vostok 1 spacecraft completed one orbit of the Earth."},
+{q:"The IMF typically holds its Spring Meetings in April. Where is the headquarters of the International Monetary Fund (IMF) located?",o:["Geneva, Switzerland","New York, USA","Washington D.C., USA","Paris, France"],a:2,e:"The IMF, which monitors the global monetary system and provides policy advice to 190 member countries, is headquartered in Washington D.C."},
+{q:"Ayushman Bharat Diwas is celebrated on April 30. Under PM-JAY, what is the maximum health insurance cover per eligible family per year?",o:["Rs 2 Lakh","Rs 3 Lakh","Rs 5 Lakh","Rs 10 Lakh"],a:2,e:"PM-JAY is the world's largest government-funded healthcare program, providing Rs 5 lakh cashless health cover per vulnerable family annually."},
+{q:"In West Bengal and Assam, violent pre-monsoon thunderstorms in April are locally known as:",o:["Mango Showers","Cherry Blossoms","Kal Baisakhi","Loo"],a:2,e:"Kal Baisakhi (calamity of the month of Baisakh) brings destructive winds and heavy rains to eastern India, beneficial for jute and rice crops."},
+{q:"Which type of cyber attack specifically involves deceiving individuals into revealing sensitive passwords or financial details?",o:["Distributed Denial of Service (DDoS)","Ransomware","SQL Injection","Phishing"],a:3,e:"Phishing uses disguised emails or messages as 'bait' to trick users into handing over personal information — a key concept for Basic Computer sections."},
+{q:"April 11 is observed as National Safe Motherhood Day. It coincides with the birth anniversary of which prominent historical figure?",o:["Sarojini Naidu","Kasturba Gandhi","Indira Gandhi","Rani Lakshmibai"],a:1,e:"India is the first country to declare a National Safe Motherhood Day, choosing Kasturba Gandhi's birth anniversary to promote maternal health."},
+{q:"The FIDE Candidates Tournament concludes in April. Who currently holds the title of classical World Chess Champion?",o:["Magnus Carlsen","Viswanathan Anand","Ding Liren","Fabiano Caruana"],a:2,e:"China's Ding Liren is the reigning World Chess Champion, having won the title after Magnus Carlsen decided not to defend his crown."},
+{q:"The Mahanadi Water Dispute Tribunal's final deadline was set in April 2026. The Mahanadi river originates in which district of Chhattisgarh?",o:["Raipur","Bastar","Dhamtari","Bilaspur"],a:2,e:"The Mahanadi originates in the Dhamtari district of Chhattisgarh and flows into Odisha; the dispute centers around 8 barrages built by Chhattisgarh."},
+{q:"During the Santosh Kumar Singh premature release hearing, the Delhi High Court analyzed the statutory framework. Which section of BNSS grants state governments the power to remit sentences?",o:["Section 144","Section 302","Section 473","Section 505"],a:2,e:"Section 473 of the BNSS (replacing Section 432 of CrPC) allows state governments to remit sentences, separate from President/Governor powers."},
+{q:"Following the UNSC veto on reopening the Strait of Hormuz, which country mediated a temporary two-week ceasefire between the US and Iran?",o:["Qatar","Oman","Pakistan","Turkey"],a:2,e:"Pakistan acted as the primary mediator to broker a temporary ceasefire in the region and offered to host further peace talks."},
+{q:"Parliamentary privileges in India are primarily derived from which source?",o:["Article 368 of the Constitution","Unwritten conventions and Article 105 of the Constitution","The Representation of the People Act, 1951","The Indian Penal Code"],a:1,e:"While there is no codified exhaustive list, Article 105 guarantees MPs freedom of speech during debates and immunity from court proceedings."},
+{q:"India and South Korea set a target to increase bilateral trade to $50 billion by which year?",o:["2028","2030","2035","2047"],a:1,e:"The two nations signed multiple MoUs explicitly aiming to boost current $27 billion trade to $50 billion by the end of the decade."},
+{q:"A Potsdam Institute study warned of severe impacts on wildlife habitats. Which extreme weather event was identified as the most widespread threat to 34,000 vertebrate species?",o:["Ocean acidification","Glacial lake outburst floods","Extreme heatwaves","Rising sea levels"],a:2,e:"The German study concluded extreme heatwaves under medium-high emission scenarios pose the most immediate and widespread threat to vertebrate biodiversity."},
+{q:"CSR spending in India saw a 23% jump to Rs 22,212 crore in FY25. Which sector traditionally receives the highest allocation of CSR funds in India?",o:["Heritage Conservation","Education and Healthcare","Rural Sports Development","Space Exploration"],a:1,e:"Historically, the vast majority of mandated CSR spending is directed toward education, healthcare, and poverty alleviation initiatives."},
+{q:"According to the BMJ Global Health study, approximately how many tobacco users are there currently in India?",o:["50 million","100 million","267 million","400 million"],a:2,e:"India carries one of the world's largest tobacco burdens, with over 267 million users — a massive drain on poor households' economies."},
+{q:"The Meghalaya Official Languages Ordinance 2026 granted full official status to Khasi and Garo. This ordinance repealed which previous state act?",o:["The Meghalaya Language Preservation Act, 1990","The Meghalaya State Language Act, 2005","The Eighth Schedule Extension Act, 2011","The North-Eastern Areas (Reorganisation) Act, 1971"],a:1,e:"The 2005 Act had relegated Khasi and Garo to mere 'associate' languages, a status upgraded by the April 2026 ordinance."},
+{q:"Which prestigious commission, critical to India's monetary policy framework, was established based on ideas presented by Dr. B.R. Ambedkar to the Hilton Young Commission?",o:["The Finance Commission","The Reserve Bank of India (RBI)","The NITI Aayog","The Election Commission of India"],a:1,e:"The RBI was conceptualized according to research presented by Dr. Ambedkar in his book 'The Problem of the Rupee: Its Origin and Its Solution.'"},
+{q:"Bohag Bihu (Rongali Bihu) is the chief festival of Assam. It is also widely celebrated as a restricted holiday in which neighboring state?",o:["Sikkim","Bihar","Arunachal Pradesh","Tripura"],a:2,e:"Due to deep cultural and geographical ties, Bohag Bihu marks the harvest season and is widely celebrated in both Assam and Arunachal Pradesh."},
+{q:"Which newly created district in Ladakh (approved in April 2026) is famous for its cold desert, double-humped Bactrian camels, and the Siachen base camp?",o:["Drass","Sham","Zanskar","Nubra"],a:3,e:"The Nubra Valley, now an independent district, is a highly strategic and culturally rich region located to the north of Leh."},
+{q:"The Kankaria Coaching Depot falls under the Western Railway Zone. Where is the headquarters of the Western Railway Zone located?",o:["Ahmedabad","Jaipur","Churchgate (Mumbai)","Bhopal"],a:2,e:"Despite the depot being in Gujarat, the Western Railway Zone's headquarters is situated at Churchgate in Mumbai, Maharashtra."},
+{q:"The festival of Vishu, celebrated around April 14, ushers in the traditional New Year for which Indian state?",o:["Karnataka","Tamil Nadu","Kerala","Andhra Pradesh"],a:2,e:"Vishu marks the Malayali New Year and is famous for the 'Vishukkani' ritual — arranging auspicious items to ensure good luck."},
+{q:"US Defense Secretary Pete Hegseth issued a stern statement regarding the naval blockade around Iran. Which specific demand did he issue to Tehran?",o:["To recognize the state of Israel","To accept a nuclear deal","To withdraw from OPEC","To hand over control of its major ports to the UN"],a:1,e:"The US explicitly tied lifting the expanding naval blockade around Iran's ports to Tehran's acceptance of an American-backed nuclear agreement."},
+{q:"In April 2026, the AICTE launched the VAANI scheme. What is the primary objective of this new educational initiative?",o:["Providing free laptops to engineering students","Promoting the use of Indian languages in technical education","Subsidizing vocational training for rural women","Creating an AI-based nationwide placement portal"],a:1,e:"VAANI scheme aims to bridge the language gap in higher education by ensuring students can access technical knowledge in their mother tongue."},
+{q:"Colonel Sonam Wangchuk was heavily honored in April 2026. By what popular moniker was he known and which gallantry award did he receive for Kargil War?",o:["Tiger of Drass, Param Vir Chakra","Lion of Ladakh, Maha Vir Chakra","Eagle of Siachen, Shaurya Chakra","Hero of Batalik, Vir Chakra"],a:1,e:"Known as the 'Lion of Ladakh,' he was awarded the Maha Vir Chakra for his heroic mission in the Batalik sector during the 1999 Kargil War."},
+{q:"During the IPL season in April 2026, which Indian cricketer made history by becoming the first fast bowler to take 200 wickets in the tournament?",o:["Jasprit Bumrah","Mohammed Shami","Bhuvneshwar Kumar","Umesh Yadav"],a:2,e:"Bhuvneshwar Kumar achieved this massive milestone, cementing his position as one of the most successful fast bowlers in IPL history."},
+{q:"Another massive IPL record was shattered in April 2026. Who became the first Indian batsman to score multiple centuries in under 50 balls?",o:["Shubman Gill","Yashasvi Jaiswal","Abhishek Sharma","Ruturaj Gaikwad"],a:2,e:"Abhishek Sharma broke this record, showcasing a highly aggressive batting approach that dominated sports headlines throughout the month."},
+{q:"Out of the Mahanadi river's total catchment area of roughly 1,41,600 sq km, what exact percentage lies within the state of Odisha?",o:["35.21%","45.73%","53.90%","62.15%"],a:1,e:"While 53.90% of the catchment falls in Chhattisgarh, exactly 45.73% falls in Odisha — a crucial statistic for OPSC and OSSC exams."},
+{q:"For a convict serving a life sentence for an offense punishable by death, what is the mandatory minimum imprisonment before state governments can remit their sentence?",o:["10 years","14 years","20 years","Their entire natural life without exception"],a:1,e:"Life convicts must complete at least 14 years of actual imprisonment before any clemency or premature release petition can be legally considered."},
+{q:"The Piprahwa Relics were secured from a Hong Kong auction. Who originally excavated these 'AA' classified antiquities at Kapilavastu site in 1898?",o:["Alexander Cunningham","John Marshall","William Claxton Peppé","Mortimer Wheeler"],a:2,e:"British colonial engineer William Claxton Peppé unearthed these relics in 1898; a portion remained with his family until this recent repatriation."},
+{q:"Following the induction of INS Aridhaman, what is the name of India's very first indigenous nuclear-powered ballistic missile submarine (SSBN) under the ATV project?",o:["INS Arighaat","INS Arihant","INS Chakra","INS Khanderi"],a:1,e:"INS Arihant was the first SSBN, followed by INS Arighaat, and now INS Aridhaman joins the strategic fleet — three SSBNs total."},
+{q:"From which exact date does the Model Code of Conduct (MCC) technically come into force during a general election?",o:["Exactly 30 days before the first phase of voting","Immediately from the date the Election Commission announces the election schedule","On the day the President dissolves the Lok Sabha","From the date candidates file their official nominations"],a:1,e:"The MCC is instantly operational the moment the ECI holds its press conference announcing election dates, ensuring a level playing field."},
+{q:"The Election Commission of India operates as an independent constitutional body. Which Article of the Constitution grants the ECI power of superintendence and control of elections?",o:["Article 312","Article 324","Article 356","Article 370"],a:1,e:"Article 324 vests the absolute power of conducting free and fair elections to Parliament and State Legislatures in the ECI."},
+{q:"The Government of India observes 'Prevention of Blindness Week' annually in April. During which specific dates is this week observed?",o:["April 1 to 7","April 10 to 17","April 15 to 21","April 24 to 30"],a:0,e:"Observed from April 1st to 7th, this week educates the public about causes of blindness and importance of regular eye check-ups."},
+{q:"World Autism Awareness Day is observed on April 2 every year. Which international organization established this observance?",o:["World Health Organization (WHO)","United Nations General Assembly (UNGA)","UNESCO","International Red Cross"],a:1,e:"The UN General Assembly unanimously declared April 2 as World Autism Awareness Day to promote inclusion and equal opportunities globally."},
+{q:"World Homoeopathy Day is celebrated on April 10. This day marks the birth anniversary of which historical figure — the founder of homoeopathy?",o:["Hippocrates","Sushruta","Dr. Samuel Hahnemann","Alexander Fleming"],a:2,e:"Dr. Samuel Hahnemann, a German physician, is recognized globally as the founder of the alternative medical system of homoeopathy."},
+{q:"English Language Day is observed globally on April 23. This date was chosen because it coincides with the birth and death anniversary of which legendary literary figure?",o:["Charles Dickens","William Shakespeare","John Milton","Jane Austen"],a:1,e:"The UN celebrates English Language Day on April 23 to honor William Shakespeare, promoting multilingualism and cultural diversity."},
+{q:"The International Day of Sport for Development and Peace (IDSDP) is celebrated on April 6. This date commemorates the inauguration of which historic sporting event in 1896?",o:["The first FIFA World Cup","The first modern Olympic Games in Athens","The first Commonwealth Games","The first Asian Games in New Delhi"],a:1,e:"April 6 was chosen to honor the opening of the first modern Olympic Games held in Athens, Greece, in 1896."},
+{q:"World Art Day is celebrated annually on April 15. This date honors the birthday of which legendary Renaissance polymath?",o:["Michelangelo","Raphael","Leonardo da Vinci","Vincent van Gogh"],a:2,e:"April 15 marks the birthday of Leonardo da Vinci, chosen as a global symbol of world peace, freedom of expression, and tolerance."},
+{q:"April 24 is observed as Parshuram Jayanti. Lord Parshuram is traditionally revered as which avatar of Lord Vishnu?",o:["Fifth Avatar","Sixth Avatar","Seventh Avatar","Eighth Avatar"],a:1,e:"Lord Parshuram, the warrior sage, is considered the sixth incarnation (avatar) of Lord Vishnu in Hindu mythology."},
+{q:"To recognize the impact of a specific musical genre on global diplomacy, UNESCO designated April 30 as which international day?",o:["International Classical Music Day","International Rock and Roll Day","International Jazz Day","International Folk Music Day"],a:2,e:"International Jazz Day highlights jazz and its diplomatic role of uniting people in all corners of the globe."},
+{q:"International Dance Day is celebrated globally on April 29. It marks the birthday of Jean-Georges Noverre, the creator of which specific dance form?",o:["Modern Contemporary","Classical Ballet","Tap Dance","Salsa"],a:1,e:"The day was created by the Dance Committee of the International Theatre Institute to honor Noverre, the creator of modern ballet."},
+{q:"World Book and Copyright Day is observed on April 23 by UNESCO. What is the primary objective of this observance?",o:["To enforce stricter penalties for internet piracy","To promote reading, publishing, and the protection of intellectual property through copyright","To digitize all physical libraries worldwide","To mandate free access to all academic research papers"],a:1,e:"The day encourages the joy of reading while highlighting the importance of copyright laws in protecting the livelihood of authors and creators."},
+{q:"In April 2026, the World Bank launched a massive global initiative titled 'Water Forward'. What is the primary objective of this initiative?",o:["To completely privatize water distribution in developing nations","To improve water security for more than 1 billion people globally by 2030","To build mega-dams across all major transboundary rivers","To mandate the use of RO purifiers in all rural households"],a:1,e:"The World Bank Group introduced 'Water Forward', backed by national water compacts from 14 countries, to tackle the global water crisis."},
+{q:"The foundation stone for India's first Petroglyph Conservation Park was laid in April 2026. Where is this conservation park located?",o:["Spiti Valley, Himachal Pradesh","Sindhu Ghat, Leh, Ladakh","Kutch, Gujarat","Bhimbetka, Madhya Pradesh"],a:1,e:"The LG of Ladakh laid the foundation stone at Sindhu Ghat to preserve centuries-old prehistoric rock carvings (petroglyphs)."},
+{q:"During his state visit in April 2026, South Korean President H.E. Lee Jae Myung formally announced that South Korea would join the IPOI. What does IPOI stand for?",o:["International Pacific Ocean Initiative","Indo-Pacific Oceans Initiative","Indian Peninsula Offshore Integration","Inter-Parliamentary Oceans Institute"],a:1,e:"South Korea officially joined the Indo-Pacific Oceans Initiative (IPOI), a framework launched by India in 2019 for secure maritime boundaries."},
+{q:"The stealth frigate INS Taragiri was commissioned in April 2026. Which prominent Indian shipyard was responsible for building this 6,670-tonne warship?",o:["Cochin Shipyard Limited","Garden Reach Shipbuilders & Engineers","Mazagon Dock Shipbuilders Limited","Goa Shipyard Limited"],a:2,e:"INS Taragiri, the fourth platform of Project 17A class, was designed by the Warship Design Bureau and constructed by Mazagon Dock Shipbuilders."},
+{q:"INS Malwan is an Anti-Submarine Warfare Shallow Water Craft. Which shipyard built this vessel?",o:["Cochin Shipyard Limited","Hindustan Shipyard Limited","Mazagon Dock","L&T Shipbuilding"],a:0,e:"INS Malwan is the second of eight ASW SWC vessels being built by Cochin Shipyard Limited (CSL) in Kochi."},
+{q:"Before the April 2026 expansion, how many districts did the Union Territory of Ladakh have?",o:["One","Two","Three","Four"],a:1,e:"Prior to this historic administrative expansion, Ladakh had only two districts: Leh and Kargil. The total number now stands at seven."},
+{q:"India's first Water Neutral railway depot at Kankaria falls under the Ahmedabad division of Western Railway. Where is the official headquarters of the Western Railway Zone?",o:["Ahmedabad","Vadodara","Churchgate (Mumbai)","Surat"],a:2,e:"While the depot is in Gujarat, the Western Railway Zone is headquartered at Churchgate in Mumbai, Maharashtra."},
+{q:"The Shekha Jheel Bird Sanctuary became India's 99th Ramsar Site. In which year was the original Ramsar Convention on Wetlands signed?",o:["1971","1972","1986","1992"],a:0,e:"The treaty was negotiated and signed in 1971 in the Iranian city of Ramsar, forming the backbone of global wetland conservation."},
+{q:"INS Taragiri belongs to the Project 17A series of stealth frigates. By what other class name are these frigates collectively known?",o:["Kalvari-class","Visakhapatnam-class","Nilgiri-class","Rajput-class"],a:2,e:"Project 17A is a major Indian Navy initiative constructing seven advanced guided-missile stealth frigates, officially classified as the Nilgiri-class."},
+{q:"The 2026 World Heritage Day focused heavily on conservation efforts. Which UN specialized agency is responsible for designating and protecting World Heritage Sites?",o:["UNICEF","UNEP","UNESCO","UNDP"],a:2,e:"The United Nations Educational, Scientific and Cultural Organization (UNESCO) is the body responsible for maintaining the World Heritage List."}
+];
+
+// ===== STATE =====
+let cur=0, answers=new Array(180).fill(-1), timerSec=0, timerInt=null;
+
+// ===== TIMER =====
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timerSec++;
+    const m=Math.floor(timerSec/60).toString().padStart(2,'0');
+    const s=(timerSec%60).toString().padStart(2,'0');
+    document.getElementById('timer').textContent=m+':'+s;
+  },1000);
+}
+
+function fmtTime(sec){
+  const m=Math.floor(sec/60),s=sec%60;
+  return m+'m '+s+'s';
+}
+
+// ===== START =====
+function startQuiz(){
+  document.getElementById('welcome').classList.remove('active');
+  document.getElementById('quiz').classList.add('active');
+  loadQ(0);
+  startTimer();
+}
+
+// ===== LOAD QUESTION =====
+function loadQ(i){
+  cur=i;
+  const q=qs[i];
+  document.getElementById('qNum').textContent=i+1;
+  document.getElementById('answeredCount').textContent=answers.filter(x=>x!==-1).length;
+  document.getElementById('qText').textContent=q.q;
+  const grid=document.getElementById('optGrid');
+  grid.innerHTML='';
+  const labels=['A','B','C','D'];
+  q.o.forEach((opt,idx)=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';
+    btn.innerHTML='<span class="opt-label">'+labels[idx]+'</span><span>'+opt+'</span>';
+    btn.onclick=()=>selectAnswer(idx);
+    grid.appendChild(btn);
+  });
+  // Restore state
+  const expBox=document.getElementById('expBox');
+  expBox.className='explanation-box';
+  expBox.textContent='';
+  if(answers[i]!==-1){
+    const btns=grid.querySelectorAll('.opt-btn');
+    btns.forEach(b=>b.disabled=true);
+    const sel=answers[i];
+    if(sel===q.a){
+      btns[sel].classList.add('correct');
+    } else {
+      btns[sel].classList.add('wrong');
+      btns[q.a].classList.add('reveal-correct');
+    }
+    expBox.textContent=q.e;
+    expBox.classList.add('show');
+  }
+  // Prev/Next
+  document.getElementById('prevBtn').disabled=(i===0);
+}
+
+// ===== SELECT ANSWER =====
+function selectAnswer(idx){
+  if(answers[cur]!==-1) return;
+  answers[cur]=idx;
+  const q=qs[cur];
+  const btns=document.getElementById('optGrid').querySelectorAll('.opt-btn');
+  btns.forEach(b=>b.disabled=true);
+  if(idx===q.a){
+    btns[idx].classList.add('correct');
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.a].classList.add('reveal-correct');
+  }
+  const expBox=document.getElementById('expBox');
+  expBox.textContent=q.e;
+  expBox.classList.add('show');
+  document.getElementById('answeredCount').textContent=answers.filter(x=>x!==-1).length;
+}
+
+// ===== NAVIGATE =====
+function navigate(dir){
+  const nxt=cur+dir;
+  if(nxt>=0&&nxt<180) loadQ(nxt);
+}
+
+// ===== PALETTE =====
+function openPalette(){
+  const grid=document.getElementById('paletteGrid');
+  grid.innerHTML='';
+  for(let i=0;i<180;i++){
+    const btn=document.createElement('button');
+    btn.className='pal-num';
+    btn.textContent=i+1;
+    if(i===cur) btn.classList.add('current');
+    else if(answers[i]!==-1){
+      if(answers[i]===qs[i].a) btn.classList.add('answered');
+      else btn.classList.add('wrong-ans');
+    }
+    btn.onclick=(()=>{const idx=i;return()=>{closePalette();loadQ(idx);}})();
+    grid.appendChild(btn);
+  }
+  document.getElementById('paletteOverlay').classList.add('open');
+}
+
+function closePalette(){document.getElementById('paletteOverlay').classList.remove('open');}
+function closePaletteOutside(e){if(e.target===document.getElementById('paletteOverlay'))closePalette();}
+
+// ===== SUBMIT =====
+function confirmSubmit(){
+  const attempted=answers.filter(x=>x!==-1).length;
+  const skipped=180-attempted;
+  document.getElementById('smAnswered').textContent=attempted;
+  document.getElementById('smSkipped').textContent=skipped;
+  document.getElementById('smMsg').textContent=skipped>0?`You have ${skipped} unanswered question(s). Submit anyway?`:'All 180 questions answered! Ready to submit?';
+  document.getElementById('submitModal').classList.add('open');
+}
+function closeSubmitModal(){
+  document.getElementById('submitModal').classList.remove('open');
+}
+
+// ===== RESULT =====
+function showResult(){
+  clearInterval(timerInt);
+  let correct=0,wrong=0,skip=0;
+  answers.forEach((a,i)=>{
+    if(a===-1) skip++;
+    else if(a===qs[i].a) correct++;
+    else wrong++;
+  });
+  const pct=Math.round((correct/180)*100);
+  document.getElementById('resScore').textContent=correct+' / 180';
+  document.getElementById('resPct').textContent=pct+'%';
+  document.getElementById('resCorrect').textContent=correct;
+  document.getElementById('resWrong').textContent=wrong;
+  document.getElementById('resSkip').textContent=skip;
+  document.getElementById('resTime').textContent=fmtTime(timerSec);
+  let emoji='😞',msg='';
+  if(pct>=90){emoji='🏆';msg='Outstanding! You are fully prepared for the exam!';}
+  else if(pct>=75){emoji='🎉';msg='Excellent! Great command over April 2026 Current Affairs!';}
+  else if(pct>=60){emoji='👍';msg='Good performance! Revise the topics you missed.';}
+  else if(pct>=40){emoji='📚';msg='Keep practicing! Focus more on National & Odisha affairs.';}
+  else{emoji='💪';msg='Don\'t give up! Revise the material and try again.';}
+  document.getElementById('resEmoji').textContent=emoji;
+  document.getElementById('resMsg').textContent=msg;
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('result').classList.add('active');
+}
+
+function restartQuiz(){
+  answers=new Array(180).fill(-1);
+  timerSec=0;
+  cur=0;
+  clearInterval(timerInt);
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('quiz').classList.add('active');
+  loadQ(0);
+  startTimer();
+}
+
+function goHome(){
+  answers=new Array(180).fill(-1);
+  timerSec=0;
+  cur=0;
+  clearInterval(timerInt);
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('welcome').classList.add('active');
+}
+</script>
+</body>
+</html>
